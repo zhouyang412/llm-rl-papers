@@ -62,7 +62,7 @@ def from_virtual(raw):
                        year=int(year), award=dec, url=link, code=code, authors=authors)
 
 ACL_RE = re.compile(r'<strong><a class=align-middle href=/(\d{4}\.[\w-]+\.\d+)/>(.*?)</a></strong><br>(.*?)</span></div>'
-                    r'(?:<div class="card[^"]*" id=abstract-[^>]*><div class="card-body p-3 small">(.*?)</div>)?', re.S)
+                    r'(?:<div class="card[^"]*" id=abstract-[^>]*><div class="card-body p-3 small[^"]*">(.*?)</div>)?', re.S)
 def from_acl(raw):
     for f in sorted(glob.glob(os.path.join(raw, "acl", "*.html"))):
         h = open(f).read()
